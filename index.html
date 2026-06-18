@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Developer Galaxy Portfolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&family=Noto+Sans+KR:wght@500;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css?v=galaxy-132" />
+  </head>
+  <body>
+    <main class="portfolio-shell">
+      <canvas id="galaxyCanvas" aria-label="인터랙티브 개발자 갤럭시"></canvas>
+
+      <header class="topbar">
+        <div class="brand">
+          <span class="brand-mark">Developer Galaxy</span>
+          <span class="brand-meta">Portfolio System Map</span>
+        </div>
+        <nav class="nav-actions" aria-label="갤럭시 조작">
+          <button id="focusOverview" type="button">
+            <i data-lucide="map"></i>
+            <span>Overview</span>
+          </button>
+        </nav>
+      </header>
+
+      <section class="hud-panel" aria-label="포트폴리오 개요">
+        <span class="hud-collapsed-title">기술 스택 우주</span>
+        <button id="toggleHud" class="hud-toggle" type="button" aria-label="기술 스택 우주 접기" aria-expanded="true">
+          <i data-lucide="chevron-down"></i>
+        </button>
+        <div class="hud-content">
+          <p class="eyebrow">기술 스택 우주</p>
+          <h1 id="hudTitle">Stack Orbit Briefing</h1>
+          <p id="hudCopy" class="hud-copy">
+            항성과 행성은 기술 스택의 지도입니다. 항성 또는 행성을 선택하면 이곳에서 해당 기술의 설명을 확인할 수 있습니다.
+          </p>
+          <div class="selected-card" aria-live="polite">
+            <span id="selectedType">Overview</span>
+            <strong id="selectedName">Portfolio Galaxy</strong>
+            <p id="selectedDescription">전체 기술 항성계를 한눈에 보는 우주 지도입니다.</p>
+            <em id="selectedAction">한 번 선택하면 설명, 다시 선택하면 포트폴리오 책장으로 이동합니다.</em>
+          </div>
+        </div>
+      </section>
+
+      <aside class="map-panel" aria-label="기술 항성계">
+        <div class="map-header">
+          <p class="eyebrow">항성계</p>
+          <span id="objectCount">0개 스택</span>
+        </div>
+        <div id="systemList" class="system-list"></div>
+      </aside>
+
+      <div class="control-strip" aria-label="카메라 조작 힌트">
+        <span>드래그: 회전</span>
+        <span>휠: 줌</span>
+        <span>클릭: 설명</span>
+        <span>다시 클릭: 책장</span>
+      </div>
+
+      <section id="portfolioView" class="portfolio-view" aria-label="포트폴리오 책장">
+        <div class="portfolio-topline">
+          <button id="backToGalaxy" class="shelf-back" type="button" aria-label="갤럭시로 돌아가기" aria-keyshortcuts="Escape" title="갤럭시로 돌아가기">
+            <i data-lucide="arrow-left"></i>
+            <span>Galaxy</span>
+          </button>
+          <div>
+            <p id="shelfKicker" class="eyebrow">Project Library</p>
+            <h2 id="shelfTitle">Nexus Portfolio</h2>
+            <p id="shelfSummary">선택한 기술 스택과 연결된 포트폴리오 책을 스와이프하며 둘러봅니다.</p>
+          </div>
+        </div>
+
+        <div class="shelf-layout">
+          <aside class="shelf-companion" aria-label="책장 가이드">
+            <p class="eyebrow">책장 가이드</p>
+            <h3 id="shelfFocusName">포트폴리오 책장</h3>
+            <p id="shelfFocusMeta">책을 넘기며 선택한 기술의 프로젝트 흐름을 확인합니다.</p>
+            <div class="shelf-guide-grid">
+              <div>
+                <span>현재</span>
+                <strong id="shelfActivePosition">01 / 01</strong>
+              </div>
+              <div>
+                <span>책</span>
+                <strong id="shelfBookCount">0</strong>
+              </div>
+              <div>
+                <span>다음</span>
+                <strong id="shelfNextBook">-</strong>
+              </div>
+              <div>
+                <span>조작</span>
+                <strong id="shelfControlHint">스와이프 / 다이얼</strong>
+              </div>
+            </div>
+            <div class="shelf-mini-track" aria-hidden="true">
+              <span id="shelfProgressFill"></span>
+            </div>
+            <p class="shelf-guide-note">스와이프, 다이얼, 방향키로 넘깁니다. PageUp/Down은 크게, Home/End는 처음과 끝으로 이동합니다. Esc로 갤럭시로 돌아갑니다.</p>
+          </aside>
+
+          <div class="horizontal-shelf" aria-live="polite">
+            <div id="bookRing" class="book-ring"></div>
+            <div class="shelf-swipe-zone" aria-hidden="true">
+              <span>스와이프 영역</span>
+            </div>
+            <div class="shelf-swipe-cue" aria-hidden="true">
+              <i data-lucide="chevrons-left-right"></i>
+              <span>Swipe</span>
+            </div>
+            <div class="shelf-dial">
+              <button id="dialPrev" type="button" aria-label="이전 포트폴리오" aria-keyshortcuts="ArrowLeft" title="이전 포트폴리오 (←)">
+                <i data-lucide="chevron-left"></i>
+              </button>
+              <div class="dial-core">
+                <span id="dialIndex">01</span>
+                <strong id="dialTitle">Portfolio</strong>
+                <p id="dialMeta">Project shelf</p>
+              </div>
+              <button id="dialNext" type="button" aria-label="다음 포트폴리오" aria-keyshortcuts="ArrowRight" title="다음 포트폴리오 (→)">
+                <i data-lucide="chevron-right"></i>
+              </button>
+            </div>
+          </div>
+
+          <aside class="shelf-detail-panel" aria-label="선택한 포트폴리오 상세">
+            <article class="book-detail" aria-live="polite">
+              <p id="bookDetailKicker">Selected Project</p>
+              <h3 id="bookDetailTitle">Portfolio</h3>
+              <p id="bookDetailDescription">선택한 책의 포트폴리오 요약을 표시합니다.</p>
+              <div id="bookDetailTags" class="book-detail-tags"></div>
+              <div class="book-detail-grid">
+                <div class="book-detail-outcome">
+                  <span>결과</span>
+                  <strong id="bookDetailOutcome">발표 가능한 인터랙티브 포트폴리오</strong>
+                </div>
+                <div>
+                  <span>목표</span>
+                  <strong id="bookDetailMission">기술을 경험으로 연결하기</strong>
+                </div>
+                <div>
+                  <span>구현</span>
+                  <strong id="bookDetailBuild">인터랙션과 구조 설계</strong>
+                </div>
+                <div>
+                  <span>스택</span>
+                  <strong id="bookDetailStack">Portfolio-ready</strong>
+                </div>
+                <div>
+                  <span>레벨</span>
+                  <strong id="bookDetailLevel">Applied</strong>
+                </div>
+                <div>
+                  <span>증명</span>
+                  <strong id="bookDetailProof">Interactive demo</strong>
+                </div>
+              </div>
+            </article>
+            <div id="shelfProgress" class="shelf-progress" aria-label="책장 진행"></div>
+          </aside>
+        </div>
+
+        <section id="codeReaderView" class="code-reader-view" aria-label="Portfolio source code" hidden>
+          <div class="code-reader-book" aria-hidden="true">
+            <div class="code-reader-page front"></div>
+            <div class="code-reader-page back"></div>
+          </div>
+          <div class="code-reader-header">
+            <button id="backToShelf" class="code-reader-back" type="button">
+              <i data-lucide="arrow-left"></i>
+              <span>Bookshelf</span>
+            </button>
+            <div>
+              <p class="eyebrow">Source Portfolio</p>
+              <h2 id="codeReaderTitle">main.c</h2>
+              <p id="codeReaderSummary">책을 펼쳐 중요한 코드를 확인합니다.</p>
+            </div>
+          </div>
+          <div class="code-reader-layout">
+            <article class="code-reader-source">
+              <div class="code-reader-panel-header">
+                <span>Source Code</span>
+                <strong id="codeReaderFile">main.c</strong>
+              </div>
+              <pre><code id="codeReaderCode"></code></pre>
+            </article>
+            <aside class="code-reader-output">
+              <div class="code-reader-panel-header">
+                <span>Output</span>
+                <strong>Terminal</strong>
+              </div>
+              <div class="terminal-window">
+                <span>$ gcc main.c && ./a.out</span>
+                <strong id="codeReaderOutput">Hello World!</strong>
+              </div>
+            </aside>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+    <script src="vendor/three.min.js"></script>
+    <script src="script.js?v=galaxy-132"></script>
+  </body>
+</html>
